@@ -88,6 +88,49 @@ If you're using Codex or another AI coding tool:
 
 ---
 
+## Deploying to Vercel
+
+The site is live at **https://tombstone-five.vercel.app**
+
+To redeploy your own version:
+
+### Option A — Vercel Dashboard (no CLI needed)
+
+1. Go to [vercel.com](https://vercel.com) and sign up / log in
+2. Click **Add New → Project**
+3. Import the `drewmanley16/tombstone-frontend` GitHub repo (grant Vercel access when prompted)
+4. Leave all settings as defaults — Vercel auto-detects Vite
+5. Click **Deploy**
+
+Every `git push` to `main` after that will auto-redeploy.
+
+### Option B — Vercel CLI
+
+```bash
+# install vercel CLI globally
+npm install -g vercel
+
+# login
+vercel login
+
+# deploy from the project root (first time, follow the prompts)
+vercel --prod
+
+# subsequent deploys — just push to main (auto) or run again
+vercel --prod
+```
+
+Build settings Vercel uses (auto-detected, no config file needed):
+
+| Setting | Value |
+|---|---|
+| Framework | Vite |
+| Build command | `npm run build` |
+| Output directory | `dist` |
+| Install command | `npm install` |
+
+---
+
 ## Scripts
 
 ```bash
